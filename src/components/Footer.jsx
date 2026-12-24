@@ -1,117 +1,66 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { FaGithub, FaLinkedin, FaInstagram, FaEnvelope } from 'react-icons/fa';
+import { ArrowUp } from 'lucide-react';
+import { FaGithub } from 'react-icons/fa';
 
-const Footer = () => {
-  const quickLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'About', path: '/about' },
-    { name: 'Skills', path: '/skills' },
-    { name: 'Projects', path: '/projects' },
-    { name: 'Blog', path: '/blog' },
-    { name: 'Contact', path: '/contact' },
-  ];
+const quickLinks = [
+  { name: 'Home', path: '/' },
+  { name: 'About', path: '/about' },
+  { name: 'Skills', path: '/skills' },
+  { name: 'Projects', path: '/projects' },
+  { name: 'Experience', path: '/experience' },
+  { name: 'Contact', path: '/contact' },
+];
 
-  const socialLinks = [
-    { icon: FaGithub, href: '#', label: 'GitHub' },
-    { icon: FaLinkedin, href: '#', label: 'LinkedIn' },
-    { icon: FaInstagram, href: '#', label: 'Instagram' },
-    { icon: FaEnvelope, href: 'mailto:gulshan@example.com', label: 'Email' },
-  ];
+const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8AA9C9]';
+const round = `flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-gray-400 transition hover:border-[#8AA9C9]/50 hover:text-[#8AA9C9] ${focusRing}`;
 
-  return (
-    <footer className="bg-[#07110F] border-t border-[#173D32]/20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-          {/* Left Section */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+const Footer = () => (
+  <footer className="border-t border-white/10 bg-[#05070A]">
+    <div className="mx-auto max-w-[1140px] px-5 py-8 sm:px-8">
+      <div className="flex flex-col items-center justify-between gap-5 lg:flex-row">
+        <Link to="/" className={`text-center lg:text-left ${focusRing}`}>
+          <span className="block font-semibold text-white">Gulshan Kumar Yadav</span>
+          <span className="block text-xs text-[#8AA9C9]">Full Stack Developer</span>
+        </Link>
+
+        <nav aria-label="Footer navigation">
+          <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2">
+            {quickLinks.map((link) => (
+              <li key={link.name}>
+                <Link to={link.path} className={`text-sm text-gray-400 transition hover:text-[#8AA9C9] ${focusRing}`}>
+                  {link.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="flex gap-3">
+          <a
+            href="https://github.com/gulshankumaryadav11"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className={round}
           >
-            <div className="flex items-center space-x-2 mb-4">
-              <div className="w-10 h-10 bg-[#B8F36B] rounded-lg flex items-center justify-center font-poppins font-bold text-[#07110F] text-lg">
-                DA
-              </div>
-              <span className="font-poppins font-semibold text-white text-base">
-                Gulshan Kumar Yadav
-              </span>
-            </div>
-            <p className="text-gray-400 font-inter text-xs leading-relaxed mb-4">
-              Building ideas into reality, one line of code at a time.
-            </p>
-            <div className="flex space-x-4">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  aria-label={social.label}
-                  className="text-gray-400 hover:text-[#B8F36B] transition-colors duration-200"
-                >
-                  <social.icon size={20} />
-                </a>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Middle Section */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+            <FaGithub size={16} />
+          </a>
+          <button
+            type="button"
+            aria-label="Back to top"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className={`cursor-pointer ${round}`}
           >
-            <h3 className="font-poppins font-semibold text-white mb-3 text-sm">Quick Links</h3>
-            <ul className="space-y-2">
-              {quickLinks.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    to={link.path}
-                    className="text-gray-400 hover:text-[#B8F36B] transition-colors duration-200 font-inter text-xs"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-
-          {/* Right Section */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <h3 className="font-poppins font-semibold text-white mb-3 text-sm">Let's Connect</h3>
-            <p className="text-gray-400 font-inter text-xs leading-relaxed mb-4">
-              Open to opportunities and collaborations.
-            </p>
-            <Link
-              to="/contact"
-              className="inline-block px-4 py-2 bg-[#B8F36B] text-[#07110F] font-inter font-semibold rounded-lg hover:bg-[#B8F36B]/90 transition-all duration-200 hover:scale-105"
-            >
-              Hire Me →
-            </Link>
-          </motion.div>
+            <ArrowUp size={16} />
+          </button>
         </div>
-
-        {/* Bottom Section */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="border-t border-[#173D32]/20 mt-6 pt-4 text-center"
-        >
-          <p className="text-gray-500 font-inter text-xs">
-            2026 Gulshan Kumar Yadav. All rights reserved.
-          </p>
-        </motion.div>
       </div>
-    </footer>
-  );
-};
+
+      <p className="mt-6 border-t border-white/10 pt-5 text-center text-xs text-gray-500">
+        © {new Date().getFullYear()} Gulshan Kumar Yadav. All rights reserved.
+      </p>
+    </div>
+  </footer>
+);
 
 export default Footer;
