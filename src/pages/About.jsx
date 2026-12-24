@@ -1,122 +1,117 @@
-import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Briefcase, GraduationCap, MapPin, Target } from 'lucide-react';
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/700.css';
+import '@fontsource/inter/400.css';
+
+const facts = [
+  { icon: GraduationCap, title: 'Education', value: 'B.Tech CSE', detail: 'Galgotias University, 2023 – 2027' },
+  { icon: MapPin, title: 'Location', value: 'India', detail: 'Available for opportunities' },
+  { icon: Briefcase, title: 'Interests', value: 'Full Stack Development', detail: 'Software Development, Problem Solving' },
+  { icon: Target, title: 'Career Goal', value: 'Software Engineer', detail: 'Building useful applications, Continuous Learning' },
+];
+
+const technologies = ['Java', 'JavaScript', 'TypeScript', 'React.js', 'Spring Boot', 'REST APIs', 'SQL', 'Postman'];
+
+const tile = 'rounded-[28px] border border-white/10 bg-[#101620] p-7 transition-colors hover:border-[#8AA9C9]/40';
 
 const About = () => {
+  const [imageFailed, setImageFailed] = useState(false);
+  const reduceMotion = useReducedMotion();
+
+  const reveal = {
+    initial: { opacity: 0, y: reduceMotion ? 0 : 24 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.15 },
+    transition: { duration: reduceMotion ? 0 : 0.6 },
+  };
+
   return (
-    <div className="min-h-screen bg-[#F7F8F5] pt-[60px] pb-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-10"
-        >
-          <p className="text-[#111111] font-inter text-3xl font-bold mb-2">About Me</p>
-          <h1 className="font-poppins font-bold text-[#07110F] text-2xl md:text-3xl lg:text-4xl">
-            Who Am I?
-          </h1>
+    <main className="min-h-screen bg-[#05070A] text-[#F5F7F5]">
+      <div className="mx-auto grid max-w-[1140px] grid-cols-1 gap-4 px-5 pb-24 pt-28 sm:grid-cols-2 sm:px-8 lg:grid-cols-4 lg:pt-32">
+        {/* Heading tile */}
+        <motion.header {...reveal} className={`${tile} flex flex-col justify-between gap-10 sm:col-span-2 lg:col-span-3`}>
+          <p className="font-['Inter'] text-sm text-[#8AA9C9]">About Me</p>
+          <div>
+            <h1 className="font-['Space_Grotesk'] text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+              Building Digital Solutions <span className="text-[#8AA9C9]">With Code.</span>
+            </h1>
+            <p className="mt-6 max-w-2xl font-['Inter'] leading-8 text-[#9AA6A0]">
+              I&apos;m Gulshan Kumar Yadav, a B.Tech Computer Science and Engineering student at
+              Galgotias University, graduating in 2027. I am focused on full stack development and
+              enjoy building web applications that solve practical problems.
+            </p>
+          </div>
+        </motion.header>
+
+        {/* Photo tile */}
+        <motion.figure {...reveal} className="relative min-h-[380px] overflow-hidden rounded-[28px] border border-white/10 bg-[#111D2B] sm:col-span-2 lg:col-span-1 lg:row-span-2">
+          {imageFailed ? (
+            <div className="absolute inset-0 flex items-center justify-center font-['Space_Grotesk'] text-6xl font-bold text-[#8AA9C9]">
+              GY
+            </div>
+          ) : (
+            <img
+              src="/images/profile.jpg"
+              alt="Gulshan Kumar Yadav"
+              className="absolute inset-0 h-full w-full object-cover object-top"
+              onError={() => setImageFailed(true)}
+            />
+          )}
+          <figcaption className="absolute inset-x-3 bottom-3 rounded-2xl bg-[#05070A]/90 p-4 font-['Inter']">
+            <span className="block text-sm font-semibold">Final Year Student</span>
+            <span className="block text-xs text-[#8AA9C9]">Learning &amp; Building</span>
+          </figcaption>
+        </motion.figure>
+
+        {/* Story tile */}
+        <motion.div {...reveal} className={`${tile} space-y-4 font-['Inter'] leading-8 text-[#9AA6A0] sm:col-span-2`}>
+          <p>
+            I work with Java, Spring Boot, React and SQL to develop frontend and backend solutions.
+            I have also explored AI-powered application development through projects like EMIPI, an
+            AI email reply generator.
+          </p>
+          <p>
+            I enjoy learning new technologies, improving my problem-solving skills and continuously
+            developing my software engineering knowledge.
+          </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
-          {/* Left - Image */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative flex justify-center lg:justify-start"
-          >
-            <div className="relative">
-              <div className="absolute -top-4 -left-4 w-24 h-24 bg-[#B8F36B]/20 rounded-full blur-xl"></div>
-              <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-[#B8F36B]/10 rounded-full blur-xl"></div>
-              
-              <div className="relative w-56 h-56 md:w-64 md:h-64 rounded-2xl overflow-hidden border-4 border-[#B8F36B]/30 bg-gradient-to-br from-[#B8F36B]/20 to-gray-100">
-                <img
-                  src="/images/profile.jpg"
-                  alt="Gulshan Kumar Yadav - B.Tech CSE Student"
-                  className="w-full h-full object-cover"
-                  onError={(e) => {
-                    e.target.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"%3E%3Crect fill="%2317332B" width="400" height="400"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="24" fill="%23B8F36B"%3EProfile Image%3C/text%3E%3C/svg%3E';
-                  }}
-                />
-              </div>
+        {/* Quote tile */}
+        <motion.blockquote {...reveal} className="flex flex-col justify-between gap-6 rounded-[28px] bg-[#8AA9C9] p-7 text-[#070C12] sm:col-span-2 lg:col-span-1">
+          <p className="font-['Space_Grotesk'] text-xl font-bold leading-snug">
+            &quot;Always curious to learn, build and improve. Every project is a new opportunity to
+            grow.&quot;
+          </p>
+          <footer className="font-['Inter'] text-sm">— Gulshan Kumar Yadav</footer>
+        </motion.blockquote>
 
-              {/* Badge */}
-              <div className="absolute -bottom-4 left-1/2 transform -translate-x-1/2 bg-[#173D32] px-4 py-2 rounded-xl border border-[#B8F36B]/30 shadow-sm">
-                <p className="text-[#B8F36B] font-inter text-xs font-semibold text-center">
-                  4th Year
-                  <br />
-                  B.Tech CSE
-                </p>
-              </div>
-            </div>
+        {/* Fact tiles */}
+        {facts.map(({ icon: Icon, title, value, detail }) => (
+          <motion.div key={title} {...reveal} className={tile}>
+            <Icon size={24} aria-hidden="true" className="text-[#8AA9C9]" />
+            <h2 className="mt-8 font-['Inter'] text-sm text-[#9AA6A0]">{title}</h2>
+            <p className="mt-1 font-['Space_Grotesk'] text-xl font-bold">{value}</p>
+            <p className="mt-2 font-['Inter'] text-sm leading-6 text-[#9AA6A0]">{detail}</p>
           </motion.div>
+        ))}
 
-          {/* Right - Content */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="space-y-6"
-          >
-            <p className="text-gray-700 font-inter text-base leading-relaxed">
-              I'm Gulshan Kumar Yadav, a 4th year B.Tech CSE student at Galgotias University. I'm passionate about software development, problem solving and building meaningful projects that create real-world impact. I love learning new technologies and continuously improving my skills.
-            </p>
-
-            {/* Info Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <motion.div
-                whileHover={{ scale: 1.02 }}
-                className="bg-[#173D32] p-4 rounded-xl border border-[#173D32] shadow-sm"
-              >
-                <h3 className="text-[#B8F36B] font-poppins font-semibold text-base mb-1">Education</h3>
-                <p className="text-white font-inter text-sm font-medium">B.Tech CSE</p>
-                <p className="text-gray-300 font-inter text-xs">Galgotias University</p>
-                <p className="text-gray-300 font-inter text-xs">2023 – 2027</p>
-              </motion.div>
-
-              <motion.div
-                whileHover={{ scale: 1.02 }}
-                className="bg-[#173D32] p-4 rounded-xl border border-[#173D32] shadow-sm"
-              >
-                <h3 className="text-[#B8F36B] font-poppins font-semibold text-base mb-1">Location</h3>
-                <p className="text-white font-inter text-sm font-medium">India</p>
-              </motion.div>
-
-              <motion.div
-                whileHover={{ scale: 1.02 }}
-                className="bg-[#173D32] p-4 rounded-xl border border-[#173D32] shadow-sm"
-              >
-                <h3 className="text-[#B8F36B] font-poppins font-semibold text-base mb-1">Interests</h3>
-                <p className="text-white font-inter text-sm font-medium">Web Development</p>
-                <p className="text-gray-300 font-inter text-xs">DSA | Cloud | AI</p>
-              </motion.div>
-
-              <motion.div
-                whileHover={{ scale: 1.02 }}
-                className="bg-[#173D32] p-4 rounded-xl border border-[#173D32] shadow-sm"
-              >
-                <h3 className="text-[#B8F36B] font-poppins font-semibold text-base mb-1">Goal</h3>
-                <p className="text-white font-inter text-sm font-medium">To become a skilled</p>
-                <p className="text-gray-300 font-inter text-xs">Software Engineer</p>
-              </motion.div>
-            </div>
-
-            {/* Quote */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.5 }}
-              className="bg-[#B8F36B]/10 border-l-4 border-[#B8F36B] p-4 rounded-r-xl"
-            >
-              <p className="text-[#B8F36B] font-poppins text-lg italic">
-                "Always curious to learn and build something better."
-              </p>
-            </motion.div>
-          </motion.div>
-        </div>
+        {/* Technology tile */}
+        <motion.section {...reveal} className={`${tile} sm:col-span-2 lg:col-span-4`}>
+          <h2 className="font-['Space_Grotesk'] text-2xl font-bold">Technologies I Use</h2>
+          <ul className="mt-5 flex flex-wrap gap-3">
+            {technologies.map((tech) => (
+              <li key={tech} className="rounded-full border border-white/10 bg-[#05070A] px-5 py-2.5 font-['Inter'] text-sm">
+                {tech}
+              </li>
+            ))}
+          </ul>
+        </motion.section>
       </div>
-    </div>
+    </main>
   );
 };
 
 export default About;
+
