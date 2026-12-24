@@ -4,7 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import '@fontsource/space-grotesk/700.css';
 import '@fontsource/inter/400.css';
 
-// ▼▼ FILL IN YOUR DETAILS HERE. Anything left empty is not shown on the page. ▼▼
+// ▼▼ FILL IN YOUR DETAILS HERE. Anything left empty is not shown on the page. ▼
 const details = {
   email: 'yadavgulshankumar507@gmail.com',
   phone: '', // e.g. '+91 98765 43210'
